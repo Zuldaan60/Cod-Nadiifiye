@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cod Nadiifiye</title>
+<style>
+:root{--bg:#F5F5DC;--fg:#3D211A;--mut:#6F4D38;--card:#fbfbee;--line:#CBB799;--a:#6F4D38;--a2:#A07856;--soft:#CBB79966;--raw:#CBB799;--on:#F5F5DC;color-scheme:light}
+:root[data-theme=dark]{--bg:#3D211A;--fg:#F5F5DC;--mut:#CBB799;--card:#4c2e23;--line:#6F4D38;--a:#CBB799;--a2:#A07856;--soft:#6F4D3888;--raw:#A07856;--on:#3D211A;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,sans-serif;background:linear-gradient(#A078561a 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#A078561a 1px,transparent 1px) 0 0/48px 48px,var(--bg)}
+main{max-width:900px;margin:auto;padding:16px;text-align:center}
+#theme{position:fixed;top:14px;right:14px;z-index:6}
+.pill{display:inline-block;background:var(--soft);color:var(--a);border-radius:30px;padding:6px 20px;font-weight:700;font-size:.85rem}
+h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.2;margin:18px 0;letter-spacing:-.02em}
+h1 span{display:block;background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:1.1rem;max-width:640px;margin:0 auto 28px}
+section,#dock{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 14px 50px #3D211A1f}
+#drop{outline:10px solid #ffffff55;padding:36px 22px;transition:transform .2s}#drop.over{transform:scale(1.02);border-color:var(--a)}
+.up{display:inline-grid;place-items:center;width:66px;height:66px;border-radius:16px;background:var(--soft);color:var(--a);font-size:2rem;animation:float 2s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-8px)}}
+canvas,audio,textarea,progress{width:100%;accent-color:var(--a)}canvas{height:80px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;text-align:left;margin-bottom:18px}
+.opt{border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:700}
+.opt input{accent-color:var(--a)}.opt input[type=range]{width:100%}.opt b{float:right;color:var(--a)}
+button,.dl,.pick{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 24px;cursor:pointer;background:linear-gradient(90deg,var(--a),var(--a2));color:var(--on);display:inline-block;text-decoration:none}
+button:disabled{opacity:.45}
+#file{position:absolute;opacity:0;width:1px}#file:focus+.pick{outline:3px solid var(--a2)}
+textarea{font:inherit;border-radius:10px;padding:8px}
+#stars button{background:none;color:#9ca3af88;font-size:2rem;padding:0 3px}#stars button.on{color:#f59e0b}
+#dock{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);width:min(90%,460px);text-align:center;padding:4px 16px;z-index:5}
+#dock:has(#status:empty){display:none}
+.busy #dock{inset:0;transform:none;width:auto;margin:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#3D211Acc;color:#F5F5DC;backdrop-filter:blur(10px)}
+.busy #dock progress{max-width:460px}
+footer{padding:20px 0 90px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+dialog{border:2px solid var(--a2);border-radius:24px;background:var(--card);color:var(--fg);text-align:center;padding:28px;max-width:420px}dialog::backdrop{background:#3D211Acc;backdrop-filter:blur(8px)}
+.demo{display:flex;gap:8px;margin-top:10px}.demo button{padding:5px 16px}.demo button[aria-pressed=false]{background:var(--soft);color:var(--fg)}
+h1{font-weight:600}h1 em,h1 i{font-style:normal}h1 em{display:inline-block}h1 span,h1 span i{color:var(--a2);background:none}h1 strong{font-weight:900}h1 strong i{color:var(--a)}
+.choice{display:block;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;font-weight:700;cursor:pointer}.choice input{accent-color:var(--a)}
+@font-face{font-family:J;font-weight:100 900;src:url(jost.ttf)}#title{font-family:J,'Segoe UI',sans-serif;font-weight:900;letter-spacing:-.01em;line-height:1.25;font-size:clamp(1.8rem,5vw,3.4rem)}#title span{font-weight:500}#title strong{font-weight:650}
+#title strong em:first-of-type{position:relative}#title strong em:first-of-type::after{content:'';position:absolute;left:0;right:0;bottom:-.08em;height:.22em;background:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 12%22 preserveAspectRatio=%22none%22><path d=%22M3 8 Q50 1 100 6 T197 4%22 fill=%22none%22 stroke=%22%23A07856%22 stroke-width=%224%22 stroke-linecap=%22round%22/></svg>') center/100% 100% no-repeat;animation:line 10s ease-in-out infinite}@keyframes line{0%,30%{clip-path:inset(0 100% 0 0)}45%,100%{clip-path:inset(0 0 0 0)}}@media(prefers-reduced-motion:reduce){#title strong em:first-of-type::after{animation:none}}
+.live{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--fg);animation:hop 1.2s ease-in-out infinite,ring 1.2s ease-out infinite}@keyframes hop{50%{translate:0 -4px;scale:1.15}}@keyframes ring{0%{box-shadow:0 0 0 0 #A07856cc}100%{box-shadow:0 0 0 9px #A0785600}}
+</style></head><body>
+<button id="theme"></button>
+<main>
+<div class="pill"><i class="live" aria-hidden="true"></i>Cod Nadiifiye</div>
+<h1 id="title" aria-label="Cod Walba Hagaaji Tayadiisa Adigoo u Maraaya Talaabooyin Kooban.">Cod Walba Hagaaji Tayadiisa<span>Adigoo u Maraaya <strong>Talaabooyin Kooban.</strong></span></h1>
+<p class="sub">Hal taabasho ku hagaaji codkaaga, faylashaaduna waxay mar walba ammaan ku yihiin kombiyuutarkaaga, mana loo baahna internet si aad u isticmaasho Cod Nadiifiye.</p>
+<section id="drop">
+<div class="up" aria-hidden="true">⤒</div>
+<h2>Halkaan kasoo gali codkaaga</h2>
+<input type="file" id="file" accept="audio/*,video/mp4,video/webm,.mov,.opus,.flac"><label for="file" class="pick">Choose file</label>
+<p class="sub">Soo gali MP4, MOV, MP3, WAV, etc. (Max 2GB / 3 Hours)</p>
+<canvas id="c1" width="600" height="80"></canvas><audio id="a1" controls></audio>
+</section>
+<section>
+<div class="opts"><div class="opt"><label><input type="checkbox" id="noiseOn"> Ka saar buuqa</label><br><b></b><input type="range" id="noise" max="100" value="60" aria-label="Ka saar buuqa"></div><div class="opt"><label><input type="checkbox" id="echoOn"> Ka saar Echo</label><br><b></b><input type="range" id="echo" max="100" value="30" aria-label="Ka saar Echo"></div><div class="opt"><label><input type="checkbox" id="humOn"> Ka saar guuxa</label><br><b></b><input type="range" id="hum" max="100" value="80" aria-label="Ka saar guuxa"></div><div class="opt"><label><input type="checkbox" id="windOn"> Ka saar maasada</label><br><b></b><input type="range" id="wind" max="100" value="60" aria-label="Ka saar maasada"></div><div class="opt"><label><input type="checkbox" id="oldOn"> Cod duug ah ka dhig mid cusub</label><br><b></b><input type="range" id="old" max="100" value="60" aria-label="Cod duug ah ka dhig mid cusub"></div>
+</div><button id="go" disabled>Nadiifi Codka</button></section>
+<section id="out" hidden><h2>Codkaagi la Hagaajiyey</h2><canvas id="c2" width="600" height="80"></canvas><audio id="a2" controls></audio><p><a class="dl" id="dl">La dag codkaaga</a></p></section>
+<section id="fb" hidden><h2>Sidee u aragtaa hagaajinta?</h2><div id="stars" role="group" aria-label="Rating"></div><p><textarea id="note" rows="3" placeholder="Write your feedback" aria-label="Feedback"></textarea></p><button id="send">U dir shirkadda</button><p id="fbmsg" role="status"></p></section>
+<footer>Developed by Abu Akram</footer>
+</main>
+<div id="dock"><progress id="bar" max="1" value="0" hidden></progress><p id="status" role="status"></p></div>
+<script>
+const $=id=>document.getElementById(id),N=2048,H=512,B=N/2+1;
+let buf=null,name='cod';
+const win=Float32Array.from({length:N},(_,i)=>Math.sqrt(.5-.5*Math.cos(2*Math.PI*i/N)));
+const tick=()=>new Promise(r=>{const m=new MessageChannel();m.port1.onmessage=r;m.port2.postMessage(0)});
+document.querySelectorAll('input[type=range]').forEach(r=>{const f=()=>r.previousElementSibling.textContent=r.value+'%';r.oninput=f;f()});
+
+function draw(id,d,color){const c=$(id),g=c.getContext('2d'),s=Math.max(1,Math.floor(d.length/c.width));
+ g.clearRect(0,0,c.width,c.height);g.fillStyle=getComputedStyle(document.body).getPropertyValue(color);
+ for(let x=0;x<c.width;x++){let m=0;for(let i=x*s;i<(x+1)*s&&i<d.length;i+=4)m=Math.max(m,Math.abs(d[i]));g.fillRect(x,40-m*39,1,m*78+1)}}
+
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>2*1024**3){$('status').textContent='This file is larger than 2GB.';return}
+ $('go').disabled=true;$('out').hidden=true;$('bar').hidden=true;$('status').textContent='Opening file…';
+ try{const ctx=new AudioContext({sampleRate:44100});buf=await ctx.decodeAudioData(await f.arrayBuffer());ctx.close();
+  if(buf.duration>3*3600)throw 0;
+  name=f.name.replace(/\.[^.]+$/,'');$('a1').src=URL.createObjectURL(f);draw('c1',buf.getChannelData(0),'--raw');
+  $('go').disabled=false;$('status').textContent='File loaded.';choose();
+ }catch(err){$('bar').hidden=true;$('status').textContent='Faylkan lama furi karo. This file could not be opened. The format may not be supported, or it is too large.'}};
+
+function fft(re,im,inv){const n=re.length;
+ for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j|=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+ for(let l=2;l<=n;l<<=1){const a=(inv?2:-2)*Math.PI/l,wr=Math.cos(a),wi=Math.sin(a);
+  for(let i=0;i<n;i+=l){let cr=1,ci=0;for(let k=0;k<l/2;k++){const p=i+k,q=p+l/2,xr=re[q]*cr-im[q]*ci,xi=re[q]*ci+im[q]*cr;
+   re[q]=re[p]-xr;im[q]=im[p]-xi;re[p]+=xr;im[p]+=xi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+
+function biquad(x,type,f,sr,q=.707,db=0){const w=2*Math.PI*f/sr,c=Math.cos(w),al=Math.sin(w)/(2*q),A=10**(db/40);let b0,b1,b2,a0,a1,a2;
+ if(type==='hp'){b0=b2=(1+c)/2;b1=-1-c;a0=1+al;a1=-2*c;a2=1-al}
+ else if(type==='notch'){b0=b2=1;b1=a1=-2*c;a0=1+al;a2=1-al}
+ else{const s=2*Math.sqrt(A)*al;b0=A*(A+1+(A-1)*c+s);b1=-2*A*(A-1+(A+1)*c);b2=A*(A+1+(A-1)*c-s);a0=A+1-(A-1)*c+s;a1=2*(A-1-(A+1)*c);a2=A+1-(A-1)*c-s}
+ let x1=0,x2=0,y1=0,y2=0;for(let i=0;i<x.length;i++){const v=x[i],y=(b0*v+b1*x1+b2*x2-a1*y1-a2*y2)/a0;x2=x1;x1=v;y2=y1;y1=y;x[i]=y}}
+
+function detone(x,sr,v){const M=8192,n=Math.floor(x.length/M);if(!v||!n)return;
+ const step=Math.max(1,Math.floor(n/60)),S=[],re=new Float32Array(M),im=new Float32Array(M);
+ for(let t=0;t<n;t+=step){for(let i=0;i<M;i++){re[i]=x[t*M+i]*(.5-.5*Math.cos(2*Math.PI*i/M));im[i]=0}fft(re,im);
+  const p=new Float32Array(M/2);for(let k=0;k<M/2;k++)p[k]=re[k]**2+im[k]**2;S.push(p)}
+ const med=a=>a.sort((p,q)=>p-q)[a.length>>1],m=new Float32Array(M/2);
+ for(let k=0;k<M/2;k++)m[k]=med(S.map(p=>p[k]));
+ const th=10**((22-12*v)/10),found=[];
+ for(let k=8;k<M/2-20;k++){if(m[k]<m[k-1]||m[k]<m[k+1])continue;
+  const r=m[k]/(med(Array.from(m.slice(Math.max(0,k-20),k+21)))+1e-12);
+  if(r>th&&m[k]>1e-3){const a=Math.log(m[k-1]+1e-12),b=Math.log(m[k]+1e-12),c=Math.log(m[k+1]+1e-12);
+   found.push([r,(k+.5*(a-c)/(a-2*b+c||1))*sr/M])}}
+ for(const[,f]of found.sort((a,b)=>b[0]-a[0]).slice(0,30)){const q=Math.min(60,Math.max(8,f/25));biquad(x,'notch',f,sr,q);biquad(x,'notch',f,sr,q)}}
+
+function dehum(x,sr,v){if(!v)return;const y=x.slice();for(const f of[50,60,100,120,150,180,200,250])biquad(y,'notch',f,sr,25);for(let i=0;i<x.length;i++)x[i]+=(y[i]-x[i])*v}
+
+function declick(x,v){for(let s=1;s<x.length-1;s+=1024){const e=Math.min(s+1024,x.length-1),d=[];
+ for(let i=s;i<e;i++)d.push(Math.abs(x[i]-(x[i-1]+x[i+1])/2));
+ const th=Math.max(.02,(14-10*v)*[...d].sort((a,b)=>a-b)[d.length>>1]);
+ for(let i=0;i<d.length;i++)if(d[i]>th){const a=Math.max(0,s+i-4),b=Math.min(x.length-1,s+i+5),va=x[a],vb=x[b];
+  for(let k=a+1;k<b;k++)x[k]=va+(vb-va)*(k-a)/(b-a);i+=5}}}
+
+async function spectral(x,sr,o){
+ const frames=Math.ceil((x.length+N)/H),re=new Float32Array(N),im=new Float32Array(N);
+ const load=t=>{const s=t*H-N+H;for(let i=0;i<N;i++){re[i]=(x[s+i]||0)*win[i];im[i]=0}fft(re,im);return s};
+ const step=Math.max(1,Math.floor(frames/400)),samples=[];
+ for(let t=0;t<frames;t+=step){load(t);const p=new Float32Array(B);for(let k=0;k<B;k++)p[k]=re[k]**2+im[k]**2;samples.push(p)}
+ const noise=new Float32Array(B),mid=new Float32Array(B);
+ for(let k=0;k<B;k++){const v=samples.map(p=>p[k]).filter(q=>q>1e-12).sort((a,b)=>a-b);
+  noise[k]=(v[Math.floor(v.length*.15)]||0)*5;mid[k]=v[v.length>>1]||0}
+ const y=new Float32Array(x.length),D=5,hist=Array.from({length:D},()=>new Float32Array(B));
+ const sm=new Float32Array(B),gain=new Float32Array(B).fill(1),raw=new Float32Array(B);
+ const floor=10**(-(6+o.noise*24)/20),low=Math.ceil(400*N/sr);
+ for(let t=0;t<frames;t++){
+  const s=load(t),old=hist[t%D];
+  for(let k=0;k<B;k++){const p=re[k]**2+im[k]**2+1e-12;sm[k]=.6*sm[k]+.4*p;
+   const n=o.noise*2.5*noise[k],r=o.echo*1.2*old[k];
+   let g=Math.max(o.noise||o.echo?floor:1,1-(n+r)/sm[k]);
+   if(k<low&&o.wind&&p>4*mid[k])g*=1-o.wind*(1-Math.sqrt(4*mid[k]/p));
+   raw[k]=g;old[k]=sm[k]}
+  for(let k=0;k<B;k++){const g=(raw[k-1>0?k-1:0]+2*raw[k]+raw[k+1<B?k+1:k])/4;
+   gain[k]=g>gain[k]?g:.7*gain[k]+.3*g;
+   re[k]*=gain[k];im[k]*=gain[k];if(k>0&&k<N/2){re[N-k]=re[k];im[N-k]=-im[k]}}
+  fft(re,im,true);
+  for(let i=0;i<N;i++){const j=s+i;if(j>=0&&j<y.length)y[j]+=re[i]*win[i]/2}
+  if(t%200===0){await tick()}}
+ return y}
+
+function header(n,c,sr){const v=new DataView(new ArrayBuffer(44));
+ const t=(o,x)=>[...x].forEach((q,i)=>v.setUint8(o+i,q.charCodeAt(0))),u=(o,q)=>v.setUint32(o,q,true),h=(o,q)=>v.setUint16(o,q,true);
+ t(0,'RIFF');u(4,36+n*c*2);t(8,'WAVEfmt ');u(16,16);h(20,1);h(22,c);u(24,sr);u(28,sr*c*2);h(32,c*2);h(34,16);t(36,'data');u(40,n*c*2);return v.buffer}
+
+$('go').onclick=async()=>{if(!document.querySelector('.opt input[type=checkbox]:checked')){choose();return}$('go').disabled=$('file').disabled=true;document.body.classList.add('busy');$('bar').hidden=false;$('out').hidden=true;
+ try{const sr=buf.sampleRate,n=buf.length,C=buf.numberOfChannels,L=sr*30,pad=sr,parts=[],peaks=new Float32Array(600);
+  const o={noise:$('noiseOn').checked?$('noise').value/100:0,echo:$('echoOn').checked?$('echo').value/100:0,wind:$('noiseOn').checked?$('noise').value/200:0,hum:$('humOn').checked?$('hum').value/100:0,old:$('oldOn').checked?$('old').value/100:0,tone:$('windOn').checked?$('wind').value/100:0};
+  let max=0;for(let c=0;c<C;c++){const d=buf.getChannelData(c);for(let i=0;i<n;i++){const v=Math.abs(d[i]);if(v>max)max=v}}
+  const gain=max?Math.min(4,.89/max):1;
+  for(let s=0;s<n;s+=L){const from=Math.max(0,s-pad),to=Math.min(n,s+L+pad),len=Math.min(L,n-s),pcm=new Int16Array(len*C);
+   for(let c=0;c<C;c++){let x=buf.getChannelData(c).slice(from,to);
+    if(o.old)declick(x,o.old);
+    detone(x,sr,o.tone);
+    dehum(x,sr,o.hum);
+    if(o.wind){biquad(x,'hp',40+o.wind*140,sr);biquad(x,'hp',40+o.wind*140,sr)}
+    x=await spectral(x,sr,{noise:Math.max(o.noise,o.old*.5),echo:o.echo,wind:o.wind});
+    if(o.old)biquad(x,'shelf',3500,sr,.707,8*o.old);
+    for(let i=0;i<len;i++){const v=Math.max(-1,Math.min(1,x[s-from+i]*gain));pcm[i*C+c]=v*32767;
+     const p=Math.floor((s+i)/n*600);if(Math.abs(v)>peaks[p])peaks[p]=Math.abs(v)}}
+   parts.push(new Blob([pcm]));$('bar').value=(s+len)/n;$('status').textContent='Cleaning… '+Math.round(100*(s+len)/n)+'%';await tick()}
+  URL.revokeObjectURL($('dl').href);
+  const url=URL.createObjectURL(new Blob([header(n,C,sr),...parts],{type:'audio/wav'}));$('a2').src=$('dl').href=url;$('dl').download=name+'-nadiif.wav';
+  $('out').hidden=$('fb').hidden=false;
+  const cv=$('c2'),g=cv.getContext('2d');g.clearRect(0,0,600,80);g.fillStyle=getComputedStyle(document.body).getPropertyValue('--a');peaks.forEach((m,i)=>g.fillRect(i,40-m*39,1,m*78+1));
+  $('status').textContent='Done. Listen to your cleaned audio.';
+ }catch(err){$('status').textContent='Cleaning failed. Close other apps and try again.'}
+ $('go').disabled=$('file').disabled=false;$('bar').hidden=true;document.body.classList.remove('busy')};
+
+if($('eq'))$('eq').innerHTML=Array.from({length:28},(_,i)=>`<i style="animation-delay:-${(i*.37)%1.6}s"></i>`).join('');
+const drop=$('drop');
+addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+addEventListener('dragleave',()=>drop.classList.remove('over'));
+addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');if(!$('file').disabled&&e.dataTransfer.files.length){$('file').files=e.dataTransfer.files;$('file').onchange({target:$('file')})}});
+let rating=0;
+for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='★';b.setAttribute('aria-label',i+' stars');
+ b.onclick=()=>{rating=i;[...$('stars').children].forEach((x,j)=>x.classList.toggle('on',j<i))};$('stars').append(b)}
+const ready=()=>{if(!rating)$('fbmsg').textContent='Please choose a star rating first.';return rating};
+$('send').onclick=()=>{if(ready())open('https://github.com/Zuldaan60/Cod-Nadiifiye/issues/new?title='+encodeURIComponent('Rating: '+rating+'/5')+'&body='+encodeURIComponent($('note').value))};
+const root=document.documentElement;
+function theme(t){root.dataset.theme=t;$('theme').textContent=t==='dark'?'☀️ Light':'🌙 Dark';try{localStorage.setItem('theme2',t)}catch(e){}}
+let t0;try{t0=localStorage.getItem('theme2')}catch(e){}
+theme(t0||'light');
+$('theme').onclick=()=>theme(root.dataset.theme==='dark'?'light':'dark');
+const dlg=document.createElement('dialog');
+dlg.innerHTML='<div style="font-size:4rem">🎉</div><h2>Hambalyo!</h2><p>Si guul ah ayaad u dhameysay cod hagaajintaada.</p><button>Cancel</button>';
+document.body.append(dlg);dlg.querySelector('button').onclick=()=>dlg.close();
+function celebrate(){if(dlg.open)return;dlg.showModal();for(let i=0;i<70;i++){const e=document.createElement('span');e.textContent=['🎉','🎊','✨'][i%3];e.style.cssText='position:fixed;left:50%;top:50%;font-size:'+(18+Math.random()*22)+'px;pointer-events:none';dlg.append(e);
+ const a=Math.random()*6.283,r=150+Math.random()*450;e.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+150}px) rotate(${r}deg)`,opacity:0}],{duration:1500+Math.random()*1200,easing:'cubic-bezier(.1,.7,.4,1)',fill:'forwards'}).onfinish=()=>e.remove()}}
+
+const pick=document.createElement('dialog');
+pick.innerHTML='<h2>Dooro shaqada aad rabto inaad ka qabato codkaaga</h2><div></div><p id="warn" role="status"></p><button id="ok">Sii wad</button> <button id="no">Cancel</button>';
+document.body.append(pick);
+const boxes=[...document.querySelectorAll('.opt input[type=checkbox]')];
+function choose(){const d=pick.querySelector('div');d.innerHTML='';$('warn').textContent='';
+ boxes.forEach(b=>{const l=document.createElement('label'),c=document.createElement('input');l.className='choice';c.type='checkbox';c.checked=b.checked;l.append(c,' '+b.parentElement.textContent.trim());d.append(l)});
+ if(!pick.open)pick.showModal()}
+$('no').onclick=()=>pick.close();
+$('ok').onclick=()=>{const c=[...pick.querySelectorAll('.choice input')];if(!c.some(x=>x.checked)){$('warn').textContent='Fadlan dooro ugu yaraan hal shaqo.';return}
+ c.forEach((x,i)=>boxes[i].checked=x.checked);pick.close();$('go').scrollIntoView({behavior:'smooth',block:'center'})};
+
+const title=$('title'),walk=document.createTreeWalker(title,NodeFilter.SHOW_TEXT),nodes=[],chars=[];
+while(walk.nextNode())nodes.push(walk.currentNode);
+for(const n of nodes){const f=document.createDocumentFragment();for(const w of n.textContent.split(/( )/)){if(w===' '){f.append(' ');continue}const g=document.createElement('em');for(const ch of w){const e=document.createElement('i');e.textContent=ch;g.append(e);chars.push(e)}f.append(g)}n.replaceWith(f)}
+let timer;
+function type(){clearInterval(timer);let i=0;chars.forEach(c=>c.style.visibility='hidden');timer=setInterval(()=>{if(i<chars.length)chars[i++].style.visibility='visible';else clearInterval(timer)},55)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){type();setInterval(type,10000)}
+</script>
+</body>
+</html>
